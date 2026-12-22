@@ -554,6 +554,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-content-and-package-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your content and package updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Your content and package updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#updating-from-10x-with-changes-in-the-sample-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating from 1.0.x with changes in the sample content
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mods-and-json" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -938,6 +966,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-content-and-package-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your content and package updates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Your content and package updates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#updating-from-10x-with-changes-in-the-sample-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating from 1.0.x with changes in the sample content
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mods-and-json" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1146,8 +1202,7 @@
 <p>This page covers the content model, how content gets into a build, and the gameplay pieces that are not a window of
 their own: elites and mini-bosses, props, pits, gates, challenge rooms, the shopkeeper, languages and the balance
 report.</p>
-<!-- TODO(screenshot): a painted room in the Room Editor, saved as assets/images/room-editor.png -->
-
+<p><img alt="A room painted in the Room Editor" src="../assets/images/room-editor.png" /></p>
 <h2 id="how-content-works">How content works<a class="headerlink" href="#how-content-works" title="Permanent link">&para;</a></h2>
 <p>Each piece of content is a <strong>ScriptableObject asset</strong> (<code>Assets/DungeonShooterMaker/Content/Default/...</code>) listed in
 the <strong>Content Database</strong> (<code>Resources/DungeonShooterMaker/DefaultContent</code>). Editors create, rename, duplicate and
@@ -1160,6 +1215,21 @@ delete these assets for you and keep the database list up to date.</p>
 <li><strong>Project Overview ▸ Check project</strong> finds design problems the per-asset check cannot see (see
   <a href="../faq/#project-check">Project Check</a>).</li>
 </ul>
+<h2 id="your-content-and-package-updates">Your content and package updates<a class="headerlink" href="#your-content-and-package-updates" title="Permanent link">&para;</a></h2>
+<p>Everything under <code>Assets/DungeonShooterMaker</code> belongs to the package: <strong>an update overwrites it</strong>. Before you change the sample
+content, use <strong>Tools ▸ Dungeon Shooter Maker ▸ Make My Copy of the Content</strong> (also offered on top of the editors). It copies all
+content assets, their sprite sheets and the database to <code>Assets/DungeonShooterMakerContent</code>; the game and every editor use the
+copy from then on, and updates leave it alone.</p>
+<ul>
+<li>The copy still points at the package's sounds, music and effect sheets. Put your own files in your own folder.</li>
+<li>When an update brings new sample content, <strong>Add New Sample Content…</strong> lists it and adds it to yours. Entries you deleted stay deleted.</li>
+<li>Your own scripts also belong outside the package folder.</li>
+<li>To go back to the samples, delete <code>Assets/DungeonShooterMakerContent/Resources</code>.</li>
+</ul>
+<h3 id="updating-from-10x-with-changes-in-the-sample-content">Updating from 1.0.x with changes in the sample content<a class="headerlink" href="#updating-from-10x-with-changes-in-the-sample-content" title="Permanent link">&para;</a></h3>
+<p>Back up the project. In the import window of the update, untick
+<code>Content/Default</code> and <code>Resources</code>, import, and choose <em>Make My Copy of the Content</em>. Then import the update again with
+everything ticked, and use <em>Add New Sample Content…</em> for what is new.</p>
 <h2 id="mods-and-json">Mods and JSON<a class="headerlink" href="#mods-and-json" title="Permanent link">&para;</a></h2>
 <p>The whole database can be exported to JSON folders (<strong>Export JSON…</strong>) and imported back (<strong>Import JSON…</strong>).</p>
 <p>A built game also reads JSON from <code>Application.persistentDataPath/content/</code> (or a folder passed with
@@ -1199,6 +1269,7 @@ hexed modifier asset</em> turns them into a real one you can edit. See
 <ol>
 <li>Make a room of type <strong>miniboss</strong> (draw its spawn point with <code>B</code>).</li>
 <li>Give a floor <em>Mini-bosses</em> &gt; 0 and a <em>Mini-boss pool</em> in the Floor Editor.</li>
+<li>Set <em>Mini-boss health ×</em> to make it as tough as you want (8 = eight times the health of that enemy).</li>
 </ol>
 <p>It spawns with that room's waves as adds; its waves keep coming while it lives, and the room clears only after the
 last add and the mini-boss are dead. It pays the <strong>Run Rules &gt; Offers &gt; Mini-boss</strong> offer, else the floor's

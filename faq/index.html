@@ -703,6 +703,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#an-update-replaced-my-changes-to-the-sample-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update replaced my changes to the sample content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#my-content-does-not-load-or-the-game-skips-an-entry" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -977,6 +988,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#an-update-replaced-my-changes-to-the-sample-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An update replaced my changes to the sample content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#my-content-does-not-load-or-the-game-skips-an-entry" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1193,6 +1215,9 @@ happened (items picked, patterns fired, synergies, loot).</p>
 <li><strong>Waves</strong>: a normal room with <em>Enemy waves</em> &gt; 1 spawns the next wave after the previous one is beaten.</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="an-update-replaced-my-changes-to-the-sample-content">An update replaced my changes to the sample content<a class="headerlink" href="#an-update-replaced-my-changes-to-the-sample-content" title="Permanent link">&para;</a></h3>
+<p>Everything under <code>Assets/DungeonShooterMaker</code> belongs to the package, so an update overwrites it. Restore your backup,
+then follow <a href="../content/#your-content-and-package-updates">Your content and package updates</a>.</p>
 <h3 id="my-content-does-not-load-or-the-game-skips-an-entry">My content does not load, or the game skips an entry<a class="headerlink" href="#my-content-does-not-load-or-the-game-skips-an-entry" title="Permanent link">&para;</a></h3>
 <p>That is the designed behaviour: the game never loads broken data, reports the problem and skips that entry. The
 editors show the same message at the top of the form. Fix the error, or read the <strong>Errors</strong> list in
@@ -1204,6 +1229,7 @@ change, and that you are looking at the folder the build actually reads. See <a 
 <h3 id="my-drawn-floor-plan-is-ignored">My drawn floor plan is ignored<a class="headerlink" href="#my-drawn-floor-plan-is-ignored" title="Permanent link">&para;</a></h3>
 <p>A plan needs one start and one boss, every room joined, and the boss reachable without secret rooms. A broken plan is
 reported by the Floor Editor and Project Check, and the floor is generated instead until it is fixed.</p>
+<p><img alt="A floor plan drawn by hand in the Floor Editor" src="../assets/images/floor-plan.png" /></p>
 <h3 id="a-mini-boss-room-plays-as-a-normal-fight">A mini-boss room plays as a normal fight<a class="headerlink" href="#a-mini-boss-room-plays-as-a-normal-fight" title="Permanent link">&para;</a></h3>
 <p>An <code>M</code> room in a drawn plan, or a floor with <em>Mini-bosses</em> &gt; 0, needs a <strong>Mini-boss pool</strong> (or a forced <em>Mini-boss</em>
 enemy in the room). An <code>M</code> plan with an empty mini-boss pool becomes a normal fight, and Project Check shows it as an

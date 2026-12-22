@@ -392,6 +392,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New in 1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tested-environment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -792,6 +803,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New in 1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tested-environment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -834,14 +856,14 @@
 <p>Dungeon Shooter Maker is a toolkit for making top-down, room-by-room dungeon shooters in Unity without writing
 code. Guns, items, enemies, bosses, rooms, floors and the reward economy are all data, edited in dedicated windows
 and tested with one click.</p>
-<!-- TODO(screenshot): Project Overview window, saved as assets/images/overview.png -->
-
+<p><img alt="Project Overview with one card for each kind of content" src="assets/images/overview.png" /></p>
 <h2 id="what-ships-with-the-package">What ships with the package<a class="headerlink" href="#what-ships-with-the-package" title="Permanent link">&para;</a></h2>
-<p>The package ships with a complete sample game: <strong>4 floors and a camp lobby, 4 heroes, 16 guns, 24 items, 12 enemies
+<p>The package ships with a complete sample game: <strong>4 floors and a camp lobby, 5 heroes, 16 guns, 24 items, 12 enemies
 and 6 bosses, 12 synergies, 38 upgrades, 33 rooms, chests, shops and shrines</strong>. Change it, or use it as a reference for your own game.</p>
 <p>Everything is a ScriptableObject asset in <code>Assets/DungeonShooterMaker/Content/Default/</code> and is listed in the
 <strong>Content Database</strong> (<code>Resources/DungeonShooterMaker/DefaultContent</code>). Editors create, rename, duplicate and delete
-those assets for you and keep the database list up to date.</p>
+those assets for you and keep the database list up to date. Before you change the sample content, make
+<a href="content/#your-content-and-package-updates">your own copy of it</a>: package updates overwrite the package folder.</p>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Follow the <a href="quick-start/">quick start</a> to play the sample and change one value.</li>
@@ -851,6 +873,16 @@ those assets for you and keep the database list up to date.</p>
 <li>Add tracks, sounds and effect animations in <a href="music-sfx/">Music and sound</a>.</li>
 <li>Check tests, Project Check and common problems in <a href="faq/">FAQ and troubleshooting</a>.</li>
 </ol>
+<h2 id="new-in-110">New in 1.1.0<a class="headerlink" href="#new-in-110" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The whole default cast and all guns are redrawn, and every gun has its own bullets, muzzle flash and hit effect.</li>
+<li>A fifth hero, <strong>Scamp</strong>, haggles in shops and finds spare rounds after fights.</li>
+<li><a href="content/#your-content-and-package-updates">Your own copy of the content</a> stays untouched by package updates.</li>
+<li><a href="editors/#your-own-enemy-movement-in-c">Enemy movement in C#</a>: your class appears in the Enemy Editor.</li>
+<li><em>Mini-boss health ×</em> in the Floor Editor makes <a href="content/#mini-bosses">mini-bosses</a> as tough as you want.</li>
+</ul>
+<p>Coming from 1.0.x with changes in the sample content? Read
+<a href="content/#updating-from-10x-with-changes-in-the-sample-content">Updating from 1.0.x</a> <strong>before</strong> you import the update.</p>
 <h2 id="tested-environment">Tested environment<a class="headerlink" href="#tested-environment" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Unity 6 (the sample project is on <strong>6000.0.47f1</strong>) with the Universal Render Pipeline (<strong>URP 17.0.4</strong>).</li>

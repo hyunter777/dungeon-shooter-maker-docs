@@ -570,6 +570,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-own-enemy-movement-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own enemy movement in C
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -905,6 +916,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-own-enemy-movement-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own enemy movement in C
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -992,7 +1014,7 @@ your own art, room layouts and secret rooms, drawn floor plans, effect blocks, a
 </tr>
 <tr>
 <td><strong>Effect Animations</strong></td>
-<td>Animations from a sprite sheet or cut sprites: one-shot effects and looping ones (bullets, statuses). Run Rules pick one per event (34 events: shots, bullets in flight, hits, bounces, hurt, heal, death, teleport, summon, boss phase, pickups, chests, shrines, synergies, secret walls, events); guns, enemy attacks, enemies and status effects can pick their own. 42 defaults made with Pixel VFX Maker; only shell casings and dash dust are small code particles.</td>
+<td>Animations from a sprite sheet or cut sprites: one-shot effects and looping ones (bullets, statuses). Run Rules pick one per event (34 events: shots, bullets in flight, hits, bounces, hurt, heal, death, teleport, summon, boss phase, pickups, chests, shrines, synergies, secret walls, events); guns, enemy attacks, enemies and status effects can pick their own. 82 defaults: 52 made with Pixel VFX Maker, and 30 enemy bullets drawn for the maker (<code>enemy_&lt;look&gt;_&lt;colour&gt;</code>: orb, orb_big, needle, shard, ring, bolt in red, orange, violet, cyan, green; leave the attack colour empty to keep their own colours). Only shell casings and dash dust are small code particles.</td>
 </tr>
 <tr>
 <td><strong>Props</strong></td>
@@ -1066,8 +1088,8 @@ front of the hero. Guns drawn at 32 pixels per unit (set it in the slot) look bi
 drop the PNG in <strong>Sheet</strong> and the motions, 32 pixels per unit and the left-facing flag fill in.</p>
 <p>The game plays idle/running from movement, attack when firing, damaged when hit and death before the body fades; a
 hero's <code>roll</code> row plays during the dodge roll (the gun is put away). Missing motions fall back (running → walk →
-idle). The two crowned bosses were made with Pixel Legion Maker; for heroes, export without a weapon so they hold
-the game's gun.</p>
+idle). For heroes, export without a weapon so they hold the game's gun. Add <code>"bob": false</code> when the running row
+already bounces: the game then adds no step movement of its own.</p>
 <p>A hero sheet can say where the gun hand is: <code>handX</code> / <code>handY</code> (pixels from a frame's top-left, drawn facing as the
 sheet faces), and per row <code>handX</code> / <code>handY</code> lists (one point per frame, -1 = the sheet's point) so the gun follows the
 arm. Any sheet works the same way if you write the <code>.json</code> by hand. <em>Low-res render</em> mode draws 32-pixel art at the
@@ -1135,7 +1157,23 @@ dropdown. See <code>Demo/Extensions/ExampleExtensions.cs</code>:</p>
 </code></pre></div>
 <p><code>EffectContext</code> gives the player, the event's enemy, the event point, the room and <code>Enemies(target)</code> /
 <code>PointOf(target)</code>. Fire your own event from any script with <code>EffectLibrary.FireTrigger("my_event")</code>. Ids must be
-unique; clashes are listed by <strong>Project Check</strong>.</p>
+unique; clashes are listed by <strong>Project Check</strong>. Keep your scripts outside the package folder.</p>
+<h2 id="your-own-enemy-movement-in-c">Your own enemy movement in C<a class="headerlink" href="#your-own-enemy-movement-in-c" title="Permanent link">&para;</a></h2>
+<p>Implement <code>IEnemyMoveType</code> and its id appears in the Enemy Editor's <em>Movement</em> list, next to the built-in ones:</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ChargeWhenFar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IEnemyMoveType</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"charge_when_far"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Explain</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"runs in from outside Max range, walks when near"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">Fields</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"maxRange"</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// the movement numbers the editor shows</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Move</span><span class="p">(</span><span class="n">Enemy</span><span class="w"> </span><span class="n">enemy</span><span class="p">,</span><span class="w"> </span><span class="n">EnemyMoveDef</span><span class="w"> </span><span class="n">move</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enemy</span><span class="p">.</span><span class="n">WalkSpeed</span><span class="p">(</span><span class="n">move</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">enemy</span><span class="p">.</span><span class="n">DistanceToPlayer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">move</span><span class="p">.</span><span class="n">maxRange</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">2f</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">1f</span><span class="p">);</span>
+<span class="w">        </span><span class="n">enemy</span><span class="p">.</span><span class="n">Walk</span><span class="p">(</span><span class="n">enemy</span><span class="p">.</span><span class="n">AimDir</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span><span class="p">);</span><span class="w"> </span><span class="c1">// stops at walls and pits; slows and boss phases apply</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>One instance serves every enemy: keep what an enemy must remember in <code>enemy.MoveMemory</code> (it is null again when a state
+starts). <code>ZigzagMove</code> in <code>Demo/Extensions/ExampleExtensions.cs</code> shows how.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../run-rules/">Run rules and progression</a> — the numbers behind rewards, offers, elites and the lobby.</li>
