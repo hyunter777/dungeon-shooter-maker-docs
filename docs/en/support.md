@@ -27,14 +27,14 @@ Dungeon Shooter Maker — Copyright (c) 2026 FlyCat. All rights reserved.
 
 Dungeon Shooter Maker is distributed on the Unity Asset Store, so its use is governed by the
 [Standard Unity Asset Store EULA](https://unity.com/legal/as-terms). Third-party components retain their listed
-licenses; the full texts are in the package's `Third-Party Notices.md` and in the files it names.
+licenses; the full texts are in the package's `Third-Party Notices.txt` and in the files it names.
 
-The sample game (4 floors, 4 heroes, 16 guns, 24 items, 12 enemies and 6 bosses, chests, shops and shrines) is part of the package
+The sample game (4 floors, 5 heroes, 16 guns, 24 items, 12 enemies and 6 bosses, chests, shops and shrines) is part of the package
 and is meant to be edited or used as a reference for your own game.
 
 ## Third-party credits
 
-- **Galmuri** (Galmuri7, Galmuri9, Galmuri11 Bold: all game text, English and Korean) — Copyright (c) 2019–2025 Lee
+- **Galmuri** (Galmuri7, Galmuri9, Galmuri11 Bold: game text, English and Korean) — Copyright (c) 2019–2025 Lee
   Minseo (quiple@quiple.dev), from <https://github.com/quiple/galmuri> (release v2.40.4), with Reserved Font Name
   Galmuri. SIL Open Font License 1.1, full text in `Galmuri-OFL.txt`. The font files are unmodified; the
   `*-Bitmap.asset` files next to them are Unity font assets made from them. The fonts may be bundled with your game;
@@ -42,11 +42,14 @@ and is meant to be edited or used as a reference for your own game.
 - **Default effect animations** (`Vfx/Default`) were rendered with Pixel VFX Maker, whose effect code is based on
   **pixelfx**: MIT License, Copyright (c) 2026 Patch and Copyright (c) 2026 Hugo Duprez. Each sheet's source effect
   and render options are listed in `Vfx/Default/vfx.json`.
-- **Default sounds** (`Sounds/Default`) were trimmed and normalized from a licensed sound effects library; the source
-  file of each sound is listed in `Sounds/Default/sources.json`.
-- **Default hero and enemy art** (`Art/Legion`, `Art/Enemies`): the two crowned boss sheets were exported from Pixel
-  Legion Maker (same publisher); the heroes, NPCs and the other enemy sheets were made for this package. No
+- **Default sounds and music** (`Sounds/Default`, `Content/Default/Music`): all sound effects, stingers and music were
+  created by the publisher for this package. No third-party recordings are included.
+- **Default hero, enemy and gun art** (`Art/Heroes`, `Art/Enemies`, `Art/Npcs`, `Art/Guns`): made for this package. No
   third-party art is included.
+- **NeoDunggeunmo** (screen titles and headers) — Copyright (c) 2017-2021 Eunbin Jeong (Dalgona.), from
+  <https://github.com/neodgm/neodgm>. SIL Open Font License 1.1, full text in `NeoDunggeunmo-OFL.txt`.
+- **Geist** (the maker's editor windows only) — Copyright 2024 The Geist Project Authors, from
+  <https://github.com/vercel/geist-font>. SIL Open Font License 1.1, full text in `Geist-LICENSE.txt`.
 
 This documentation site uses system fonts and ships no font files.
 

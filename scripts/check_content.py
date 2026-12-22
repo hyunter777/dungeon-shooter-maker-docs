@@ -30,6 +30,10 @@ docs/en/music-sfx.md
 docs/en/faq.md
 docs/en/support.md
 docs/en/assets/styles.css
+docs/en/assets/images/overview.png
+docs/en/assets/images/gun-editor.png
+docs/en/assets/images/room-editor.png
+docs/en/assets/images/floor-plan.png
 '''.split())
 OPTIONAL_PUBLIC_FILES = {'.github/workflows/pages.yml'}
 IGNORED = {'.git', '.venv', '.build', '.cache', 'site', '__pycache__'}

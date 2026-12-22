@@ -51,6 +51,11 @@ Each line has an **Open** button that jumps to the asset.
 
 ## Troubleshooting
 
+### An update replaced my changes to the sample content
+
+Everything under `Assets/DungeonShooterMaker` belongs to the package, so an update overwrites it. Restore your backup,
+then follow [Your content and package updates](content.md#your-content-and-package-updates).
+
 ### My content does not load, or the game skips an entry
 
 That is the designed behaviour: the game never loads broken data, reports the problem and skips that entry. The
@@ -67,6 +72,8 @@ change, and that you are looking at the folder the build actually reads. See [Mo
 
 A plan needs one start and one boss, every room joined, and the boss reachable without secret rooms. A broken plan is
 reported by the Floor Editor and Project Check, and the floor is generated instead until it is fixed.
+
+![A floor plan drawn by hand in the Floor Editor](assets/images/floor-plan.png)
 
 ### A mini-boss room plays as a normal fight
 

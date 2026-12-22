@@ -20,7 +20,7 @@ your own art, room layouts and secret rooms, drawn floor plans, effect blocks, a
 | **Crosshairs** | Aim marker looks: sprite slot or a drawn shape (cross, ring, tee, brackets), hotspot, tint, scale, spin, recoil/recovery, hide the system cursor. Run Rules picks one; a gun can name its own. |
 | **Music** | Tracks by id: a loop clip (optionally an intro), volume and loop points. Run Rules, floors, rooms, bosses and phases pick them by id; an id with no asset is silence. See [Music and sound](music-sfx.md). |
 | **Sounds** | Sounds by id with one or more clips (one picked at random), volume and pitch variation. The 19 game sounds ship with recorded defaults; any id without a Sound asset uses the built-in generated sound. ▶ plays it. |
-| **Effect Animations** | Animations from a sprite sheet or cut sprites: one-shot effects and looping ones (bullets, statuses). Run Rules pick one per event (34 events: shots, bullets in flight, hits, bounces, hurt, heal, death, teleport, summon, boss phase, pickups, chests, shrines, synergies, secret walls, events); guns, enemy attacks, enemies and status effects can pick their own. 42 defaults made with Pixel VFX Maker; only shell casings and dash dust are small code particles. |
+| **Effect Animations** | Animations from a sprite sheet or cut sprites: one-shot effects and looping ones (bullets, statuses). Run Rules pick one per event (34 events: shots, bullets in flight, hits, bounces, hurt, heal, death, teleport, summon, boss phase, pickups, chests, shrines, synergies, secret walls, events); guns, enemy attacks, enemies and status effects can pick their own. 82 defaults: 52 made with Pixel VFX Maker, and 30 enemy bullets drawn for the maker (`enemy_<look>_<colour>`: orb, orb_big, needle, shard, ring, bolt in red, orange, violet, cyan, green; leave the attack colour empty to keep their own colours). Only shell casings and dash dust are small code particles. |
 | **Props** | Room props placed with one layout character: solid, bullet cover, breakable (health, loot drops, break effect blocks), flippable cover (one side stops bullets), or an exploding barrel. The four old props (T table, P pillar, O pot, X barrel) are built in. |
 | **Rooms** | Paint layouts: walls of props, enemy spawns, boss and chest spots, spike traps (S), explosive barrels (X). Room type (start, normal, treasure, shop, boss, miniboss, shrine, event, secret, lobby), weight, floor range, enemy waves, and an extra elite chance. Lobby rooms add station spots 1-9, the exit hatch G and a stations table; mini-boss rooms take a spawn point (B), one forced enemy and their add waves. |
 | **Floors** | Generated (room count, number of treasure/shrine/event/mini-boss/secret rooms, shop chance) or **drawn by hand** on a grid: pick a room kind, click squares, click between two rooms to join them. Enemy pool with weights per floor, boss pool, treasure chest, shop, boss loot, secret room loot, tile colors or your own floor and wall tiles. The preview shows each floor's enemy odds. *Lobby* turns a floor into the place between runs (only its look and name are used). |
@@ -59,8 +59,8 @@ drop the PNG in **Sheet** and the motions, 32 pixels per unit and the left-facin
 
 The game plays idle/running from movement, attack when firing, damaged when hit and death before the body fades; a
 hero's `roll` row plays during the dodge roll (the gun is put away). Missing motions fall back (running → walk →
-idle). The two crowned bosses were made with Pixel Legion Maker; for heroes, export without a weapon so they hold
-the game's gun.
+idle). For heroes, export without a weapon so they hold the game's gun. Add `"bob": false` when the running row
+already bounces: the game then adds no step movement of its own.
 
 A hero sheet can say where the gun hand is: `handX` / `handY` (pixels from a frame's top-left, drawn facing as the
 sheet faces), and per row `handX` / `handY` lists (one point per frame, -1 = the sheet's point) so the gun follows the
@@ -153,7 +153,28 @@ public class ChainZapEffect : IEffectType
 
 `EffectContext` gives the player, the event's enemy, the event point, the room and `Enemies(target)` /
 `PointOf(target)`. Fire your own event from any script with `EffectLibrary.FireTrigger("my_event")`. Ids must be
-unique; clashes are listed by **Project Check**.
+unique; clashes are listed by **Project Check**. Keep your scripts outside the package folder.
+
+## Your own enemy movement in C#
+
+Implement `IEnemyMoveType` and its id appears in the Enemy Editor's *Movement* list, next to the built-in ones:
+
+```csharp
+public class ChargeWhenFar : IEnemyMoveType
+{
+    public string Id => "charge_when_far";
+    public string Explain => "runs in from outside Max range, walks when near";
+    public string[] Fields => new[] { "maxRange" }; // the movement numbers the editor shows
+    public void Move(Enemy enemy, EnemyMoveDef move, float dt)
+    {
+        float speed = enemy.WalkSpeed(move) * (enemy.DistanceToPlayer > move.maxRange ? 2f : 1f);
+        enemy.Walk(enemy.AimDir * speed, dt); // stops at walls and pits; slows and boss phases apply
+    }
+}
+```
+
+One instance serves every enemy: keep what an enemy must remember in `enemy.MoveMemory` (it is null again when a state
+starts). `ZigzagMove` in `Demo/Extensions/ExampleExtensions.cs` shows how.
 
 ## Next
 

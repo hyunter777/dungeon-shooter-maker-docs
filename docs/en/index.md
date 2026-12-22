@@ -4,16 +4,17 @@ Dungeon Shooter Maker is a toolkit for making top-down, room-by-room dungeon sho
 code. Guns, items, enemies, bosses, rooms, floors and the reward economy are all data, edited in dedicated windows
 and tested with one click.
 
-<!-- TODO(screenshot): Project Overview window, saved as assets/images/overview.png -->
+![Project Overview with one card for each kind of content](assets/images/overview.png)
 
 ## What ships with the package
 
-The package ships with a complete sample game: **4 floors and a camp lobby, 4 heroes, 16 guns, 24 items, 12 enemies
+The package ships with a complete sample game: **4 floors and a camp lobby, 5 heroes, 16 guns, 24 items, 12 enemies
 and 6 bosses, 12 synergies, 38 upgrades, 33 rooms, chests, shops and shrines**. Change it, or use it as a reference for your own game.
 
 Everything is a ScriptableObject asset in `Assets/DungeonShooterMaker/Content/Default/` and is listed in the
 **Content Database** (`Resources/DungeonShooterMaker/DefaultContent`). Editors create, rename, duplicate and delete
-those assets for you and keep the database list up to date.
+those assets for you and keep the database list up to date. Before you change the sample content, make
+[your own copy of it](content.md#your-content-and-package-updates): package updates overwrite the package folder.
 
 ## Start here
 
@@ -23,6 +24,17 @@ those assets for you and keep the database list up to date.
 4. Build enemies, rooms, floors, props and mini-bosses in [Content and gameplay](content.md).
 5. Add tracks, sounds and effect animations in [Music and sound](music-sfx.md).
 6. Check tests, Project Check and common problems in [FAQ and troubleshooting](faq.md).
+
+## New in 1.1.0
+
+- The whole default cast and all guns are redrawn, and every gun has its own bullets, muzzle flash and hit effect.
+- A fifth hero, **Scamp**, haggles in shops and finds spare rounds after fights.
+- [Your own copy of the content](content.md#your-content-and-package-updates) stays untouched by package updates.
+- [Enemy movement in C#](editors.md#your-own-enemy-movement-in-c): your class appears in the Enemy Editor.
+- *Mini-boss health ×* in the Floor Editor makes [mini-bosses](content.md#mini-bosses) as tough as you want.
+
+Coming from 1.0.x with changes in the sample content? Read
+[Updating from 1.0.x](content.md#updating-from-10x-with-changes-in-the-sample-content) **before** you import the update.
 
 ## Tested environment
 

@@ -4,7 +4,7 @@ This page covers the content model, how content gets into a build, and the gamep
 their own: elites and mini-bosses, props, pits, gates, challenge rooms, the shopkeeper, languages and the balance
 report.
 
-<!-- TODO(screenshot): a painted room in the Room Editor, saved as assets/images/room-editor.png -->
+![A room painted in the Room Editor](assets/images/room-editor.png)
 
 ## How content works
 
@@ -18,6 +18,24 @@ delete these assets for you and keep the database list up to date.
 - **Undo** works for every edit.
 - **Project Overview ▸ Check project** finds design problems the per-asset check cannot see (see
   [Project Check](faq.md#project-check)).
+
+## Your content and package updates
+
+Everything under `Assets/DungeonShooterMaker` belongs to the package: **an update overwrites it**. Before you change the sample
+content, use **Tools ▸ Dungeon Shooter Maker ▸ Make My Copy of the Content** (also offered on top of the editors). It copies all
+content assets, their sprite sheets and the database to `Assets/DungeonShooterMakerContent`; the game and every editor use the
+copy from then on, and updates leave it alone.
+
+- The copy still points at the package's sounds, music and effect sheets. Put your own files in your own folder.
+- When an update brings new sample content, **Add New Sample Content…** lists it and adds it to yours. Entries you deleted stay deleted.
+- Your own scripts also belong outside the package folder.
+- To go back to the samples, delete `Assets/DungeonShooterMakerContent/Resources`.
+
+### Updating from 1.0.x with changes in the sample content
+
+Back up the project. In the import window of the update, untick
+`Content/Default` and `Resources`, import, and choose *Make My Copy of the Content*. Then import the update again with
+everything ticked, and use *Add New Sample Content…* for what is new.
 
 ## Mods and JSON
 
@@ -70,6 +88,7 @@ A mini-boss is **not** a boss: it is a normal enemy shown with the boss health b
 
 1. Make a room of type **miniboss** (draw its spawn point with `B`).
 2. Give a floor *Mini-bosses* > 0 and a *Mini-boss pool* in the Floor Editor.
+3. Set *Mini-boss health ×* to make it as tough as you want (8 = eight times the health of that enemy).
 
 It spawns with that room's waves as adds; its waves keep coming while it lives, and the room clears only after the
 last add and the mini-boss are dead. It pays the **Run Rules > Offers > Mini-boss** offer, else the floor's
