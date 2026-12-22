@@ -27,7 +27,7 @@ those assets for you and keep the database list up to date. Before you change th
 
 ## New in 1.1.0
 
-- The whole default cast and all guns are redrawn, and every gun has its own bullets, muzzle flash and hit effect.
+- The whole default cast and all guns have a new look, and every gun has its own bullets, muzzle flash and hit effect.
 - A fifth hero, **Scamp**, haggles in shops and finds spare rounds after fights.
 - [Your own copy of the content](content.md#your-content-and-package-updates) stays untouched by package updates.
 - [Enemy movement in C#](editors.md#your-own-enemy-movement-in-c): your class appears in the Enemy Editor.
@@ -39,7 +39,7 @@ Coming from 1.0.x with changes in the sample content? Read
 ## Tested environment
 
 - Unity 6 (the sample project is on **6000.0.47f1**) with the Universal Render Pipeline (**URP 17.0.4**).
-- Heroes, enemies, guns, effects and UI frames ship as sprite sheets; floors, walls and props are drawn from small
+- Heroes, enemies, guns, effects and UI frames ship as sprite sheets; floors, walls and props are built from small
   pixel maps in code. Your own sprites are optional (see [Your own art](editors.md#your-own-art)).
 - Game text uses the pixel font **Galmuri** (Galmuri7, Galmuri9, Galmuri11 Bold, English and Korean), which may ship
   with your game under the SIL Open Font License. See [Support and licenses](support.md).

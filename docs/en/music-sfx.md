@@ -38,7 +38,7 @@ Animations from a sprite sheet or cut sprites: one-shot effects and looping ones
 - **Run Rules** pick one per event: 34 events cover shots, bullets in flight, hits, bounces, hurt, heal, death,
   teleport, summon, boss phase, pickups, chests, shrines, synergies, secret walls and events.
 - Guns, enemy attacks, enemies and status effects can pick their own.
-- There are 82 defaults: 52 made with Pixel VFX Maker, and 30 enemy bullets drawn for the maker (`enemy_<look>_<colour>`: orb, orb_big, needle, shard, ring, bolt in red, orange, violet, cyan, green; leave the attack colour empty to keep their own colours). Only shell casings and dash dust are small code particles.
+- There are 82 defaults: 52 made with Pixel VFX Maker, and 30 enemy bullets made for the maker (`enemy_<look>_<colour>`: orb, orb_big, needle, shard, ring, bolt in red, orange, violet, cyan, green; leave the attack colour empty to keep their own colours). Only shell casings and dash dust are small code particles.
 
 **Rebuild defaults.** `Tools > Dungeon Shooter Maker > Advanced > Rebuild Default Sounds and Effects` recreates the
 default Sound and Effect assets from `Sounds/Default` and `Vfx/Default` (your own assets are left alone).

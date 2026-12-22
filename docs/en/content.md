@@ -203,7 +203,7 @@ Assets/DungeonShooterMaker/
 ```
 
 Heroes, enemies, guns, effects and the game UI frames are sprite sheets (Content/Default and Resources). Floors, walls,
-props and some items and hazards are drawn from small pixel maps in code (`Art.cs`, `ItemArt.cs`, `HazardArt`).
+props and some items and hazards are built from small pixel maps in code (`Art.cs`, `ItemArt.cs`, `HazardArt`).
 Any of them can be replaced from the sprite slots in the editors.
 
 ## Next
